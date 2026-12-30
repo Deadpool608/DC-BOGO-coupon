@@ -57,6 +57,7 @@ class DC_BOGO_Cart {
 		add_action( 'woocommerce_before_calculate_totals', [ $this, 'apply_bogo_rules' ] );
 		add_action( 'woocommerce_checkout_create_order', [ $this, 'save_applied_rules_to_order' ], 10, 2 );
 		add_action( 'woocommerce_checkout_order_processed', [ $this, 'increment_rule_usage_counts' ] );
+		add_action( 'woocommerce_store_api_checkout_order_processed', [ $this, 'record_block_checkout_usage' ] );
 		add_action( 'before_delete_post', [ $this, 'delete_linked_coupon_on_rule_delete' ] );
 		add_filter( 'woocommerce_cart_coupon_html', [ $this, 'filter_bogo_coupon_html' ], 10, 3 );
 
@@ -896,6 +897,22 @@ class DC_BOGO_Cart {
 		if ( ! empty( $applied_rules ) && is_array( $applied_rules ) ) {
 			$order->update_meta_data( '_dc_bogo_applied_rules', $applied_rules );
 		}
+	}
+
+	/**
+	 * Save applied rules and count their usage for block checkout orders.
+	 *
+	 * @param WC_Order $order The processed order.
+	 */
+	public function record_block_checkout_usage( $order ) {
+		// A retried payment processes the same order again, so count it only once.
+		if ( $order->get_meta( '_dc_bogo_applied_rules' ) ) {
+			return;
+		}
+
+		$this->save_applied_rules_to_order( $order, [] );
+		$order->save();
+		$this->increment_rule_usage_counts( $order->get_id() );
 	}
 
 	/**

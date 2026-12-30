@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## [1.1.8] - Unreleased
 
 ### Fixed
-- BOGO discounts are now applied in the WooCommerce block cart and checkout. Previously, block checkout could charge the full price.
+- BOGO discounts are now applied in the WooCommerce block cart and checkout. Previously, block checkout could charge the full price. Usage limits count these orders too.
 
 ### Added
 - Starter screen that guides store owners to create their first BOGO offer.
