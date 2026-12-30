@@ -394,7 +394,10 @@ class DC_BOGO_Cart {
 		$this->bogo_discount_totals   = [];
 		$this->in_progress_rules_data = [];
 
-		if ( ( is_admin() || ( ! is_cart() && ! is_checkout() ) ) && ! ( defined( 'WC_DOING_AJAX' ) && WC_DOING_AJAX ) ) {
+		// The block cart and checkout calculate totals through the Store API, where is_cart() and is_checkout() are false.
+		$is_store_api = method_exists( WC(), 'is_store_api_request' ) && WC()->is_store_api_request();
+
+		if ( ( is_admin() || ( ! is_cart() && ! is_checkout() ) ) && ! $is_store_api && ! ( defined( 'WC_DOING_AJAX' ) && WC_DOING_AJAX ) ) {
 			return;
 		}
 
