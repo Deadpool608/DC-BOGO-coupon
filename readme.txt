@@ -2,7 +2,7 @@
 Contributors: deadpool608
 Tags: bogo coupon, free gift coupon, bogo, woocommerce bogo, buy one get one
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.1.8
 License: GPLv2 or later

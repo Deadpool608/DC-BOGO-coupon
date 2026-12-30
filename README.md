@@ -8,8 +8,8 @@
 
 [![WordPress.org Plugin](https://img.shields.io/badge/WordPress.org-v1.1.8-21759b.svg?style=for-the-badge&logo=wordpress&logoColor=white)](https://wordpress.org/plugins/dc-bogo-coupons/)
 [![Active Installations](https://img.shields.io/badge/Active%20Installs-30%2B-brightgreen.svg?style=for-the-badge&logo=wordpress&logoColor=white)](https://wordpress.org/plugins/dc-bogo-coupons/)
-[![WordPress Compatibility](https://img.shields.io/badge/WordPress-5.0%20--%207.1-blue.svg?style=for-the-badge&logo=wordpress&logoColor=white)](https://wordpress.org/plugins/dc-bogo-coupons/)
-[![WooCommerce Compatibility](https://img.shields.io/badge/WooCommerce-5.0%20--%2011.2-96588a.svg?style=for-the-badge&logo=woocommerce&logoColor=white)](https://woocommerce.com/)
+[![WordPress Compatibility](https://img.shields.io/badge/WordPress-5.0%20--%207.2-blue.svg?style=for-the-badge&logo=wordpress&logoColor=white)](https://wordpress.org/plugins/dc-bogo-coupons/)
+[![WooCommerce Compatibility](https://img.shields.io/badge/WooCommerce-5.0%20--%2011.4-96588a.svg?style=for-the-badge&logo=woocommerce&logoColor=white)](https://woocommerce.com/)
 [![HPOS Compatible](https://img.shields.io/badge/HPOS-Compatible-success.svg?style=for-the-badge&logo=woocommerce&logoColor=white)](https://github.com/woocommerce/woocommerce/wiki/High-Performance-Order-Storage)
 [![Support Developer](https://img.shields.io/badge/Donate-Support%20Author-ff69b4.svg?style=for-the-badge)](https://www.ramira.in/support/)
 [![Hire Developer](https://img.shields.io/badge/Hire-Developer-blue.svg?style=for-the-badge)](https://www.ramira.in/contact/)
@@ -181,8 +181,8 @@ flowchart LR
 
 | Component | Minimum Version | Tested Up To |
 | :--- | :--- | :--- |
-| **WordPress** | 5.0 | **7.0** (7.0.8 verified) |
-| **WooCommerce** | 5.0 | **9.1** |
+| **WordPress** | 5.0 | **7.2** |
+| **WooCommerce** | 5.0 | **11.4** |
 | **PHP** | **7.4** | **8.0, 8.1, 8.2** |
 | **WooCommerce HPOS** | Compatible | Declared (`custom_order_tables`) |
 
