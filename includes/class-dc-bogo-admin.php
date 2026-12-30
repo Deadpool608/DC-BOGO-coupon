@@ -1007,10 +1007,10 @@ class DC_BOGO_Admin {
 			<div>
 				<strong style="display: block; margin-bottom: 5px; color: #1d2327;">⭐ <?php esc_html_e( 'Love this Plugin?', 'dc-bogo-coupons' ); ?></strong>
 				<p style="margin: 0 0 8px; font-size: 12px; color: #646970; line-height: 1.4;">
-					<?php esc_html_e( 'A 5-star review on WordPress.org helps an indie developer tremendously!', 'dc-bogo-coupons' ); ?>
+					<?php esc_html_e( 'An honest review on WordPress.org helps other store owners and an indie developer.', 'dc-bogo-coupons' ); ?>
 				</p>
 				<a href="https://wordpress.org/support/plugin/dc-bogo-coupons/reviews/#new-post" target="_blank" style="font-size: 12px; text-decoration: none; font-weight: 600; color: #2271b1; display: inline-block;">
-					<?php esc_html_e( 'Leave a 5-Star Rating ★★★★★', 'dc-bogo-coupons' ); ?>
+					<?php esc_html_e( 'Leave an Honest Review', 'dc-bogo-coupons' ); ?>
 				</a>
 			</div>
 		</div>
@@ -1041,12 +1041,19 @@ class DC_BOGO_Admin {
 	/**
 	 * Render the review notice if criteria are met:
 	 * - Only for store administrators.
+	 * - Only on this plugin's own admin screens.
 	 * - Only after at least 7 days since activation.
 	 * - Only after at least 1 BOGO rule exists.
 	 * - Not permanently dismissed and not snoozed.
 	 */
 	public function render_review_notice() {
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			return;
+		}
+
+		// Only show on the BOGO rule and settings screens.
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || ( 'dc_bogo_rule' !== $screen->post_type && false === strpos( (string) $screen->id, 'dc-bogo-settings' ) ) ) {
 			return;
 		}
 
@@ -1085,21 +1092,24 @@ class DC_BOGO_Admin {
 			<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
 				<div style="max-width: 760px;">
 					<h3 style="margin: 0 0 6px 0; font-size: 14px; font-weight: 600; color: #1d2327;">
-						🌟 <?php esc_html_e( 'Loving DC BOGO Coupons?', 'dc-bogo-coupons' ); ?>
+						<?php esc_html_e( 'How is DC BOGO Coupons working for you?', 'dc-bogo-coupons' ); ?>
 					</h3>
 					<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #50575e;">
-						<?php esc_html_e( 'Thank you for using DC BOGO Coupons! If this plugin has helped your WooCommerce store run BOGO deals and free gifts, please consider leaving a 5-star review on WordPress.org. Your feedback means the world to an independent developer!', 'dc-bogo-coupons' ); ?>
+						<?php esc_html_e( 'Hi, I\'m Dipak, the solo developer of this plugin. If you have a minute, please leave an honest review on WordPress.org. It helps other store owners decide and helps me improve the plugin.', 'dc-bogo-coupons' ); ?>
 					</p>
 				</div>
 				<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
 					<a href="https://wordpress.org/support/plugin/dc-bogo-coupons/reviews/#new-post" target="_blank" class="button button-primary" style="background: #ffb900; border-color: #e0a300; color: #000; font-weight: 600;" onclick="window.location.href='<?php echo esc_url( $dismiss_url ); ?>';">
-						<?php esc_html_e( 'Leave a 5-Star Review ★★★★★', 'dc-bogo-coupons' ); ?>
+						<?php esc_html_e( 'Leave an Honest Review', 'dc-bogo-coupons' ); ?>
+					</a>
+					<a href="https://wordpress.org/support/plugin/dc-bogo-coupons/" target="_blank" rel="noopener noreferrer" class="button button-secondary">
+						<?php esc_html_e( 'Something not working? Get help', 'dc-bogo-coupons' ); ?>
 					</a>
 					<a href="<?php echo esc_url( $snooze_url ); ?>" class="button button-secondary">
 						<?php esc_html_e( 'Remind Me Later', 'dc-bogo-coupons' ); ?>
 					</a>
 					<a href="<?php echo esc_url( $dismiss_url ); ?>" class="button-link" style="color: #646970; text-decoration: none; padding: 4px 8px;">
-						<?php esc_html_e( 'I Already Did', 'dc-bogo-coupons' ); ?>
+						<?php esc_html_e( 'Don\'t Show Again', 'dc-bogo-coupons' ); ?>
 					</a>
 				</div>
 			</div>

@@ -3,7 +3,7 @@
  * Plugin Name:       DC BOGO Coupons
  * Plugin URI:        https://ramira.in/dc-bogo-coupon/
  * Description:       The minimal, elegant, and powerful solution for creating advanced Buy One, Get One offers in WooCommerce.
- * Version:           1.1.7
+ * Version:           1.1.8
  * Author:            Dipak Chaudhari
  * Author URI:        https://www.ramira.in/
  * License:           GPL v2 or later

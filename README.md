@@ -6,7 +6,7 @@
   <strong>The minimal, elegant, and powerful solution for creating advanced Buy One, Get One (BOGO) offers and automatic gift promotions in WooCommerce.</strong>
 </p>
 
-[![WordPress.org Plugin](https://img.shields.io/badge/WordPress.org-v1.1.7-21759b.svg?style=for-the-badge&logo=wordpress&logoColor=white)](https://wordpress.org/plugins/dc-bogo-coupons/)
+[![WordPress.org Plugin](https://img.shields.io/badge/WordPress.org-v1.1.8-21759b.svg?style=for-the-badge&logo=wordpress&logoColor=white)](https://wordpress.org/plugins/dc-bogo-coupons/)
 [![Active Installations](https://img.shields.io/badge/Active%20Installs-30%2B-brightgreen.svg?style=for-the-badge&logo=wordpress&logoColor=white)](https://wordpress.org/plugins/dc-bogo-coupons/)
 [![WordPress Compatibility](https://img.shields.io/badge/WordPress-5.0%20--%207.1-blue.svg?style=for-the-badge&logo=wordpress&logoColor=white)](https://wordpress.org/plugins/dc-bogo-coupons/)
 [![WooCommerce Compatibility](https://img.shields.io/badge/WooCommerce-5.0%20--%2011.2-96588a.svg?style=for-the-badge&logo=woocommerce&logoColor=white)](https://woocommerce.com/)

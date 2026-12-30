@@ -4,7 +4,7 @@ Tags: bogo coupon, free gift coupon, bogo, woocommerce bogo, buy one get one
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.7
+Stable tag: 1.1.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://www.ramira.in/support/
@@ -98,6 +98,11 @@ Yes! Category-based BOGO rules and category discounts are completely free and in
 
 == Changelog ==
 
+= 1.1.8 =
+* Improvement: The review notice now appears only on DC BOGO screens instead of across the whole dashboard.
+* Improvement: Reworded review requests to ask for honest feedback.
+* Improvement: Added a support forum link and a clear "Don't Show Again" option to the review notice.
+
 = 1.1.7 =
 * Feature: Added dedicated developer support, custom work inquiry, and donation links to admin settings and rule editor.
 * Feature: Added non-intrusive, timed review prompt for active store managers to leave WordPress.org feedback.
@@ -143,6 +148,9 @@ Yes! Category-based BOGO rules and category discounts are completely free and in
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.1.8 =
+Quieter dashboard: the review notice now appears only on DC BOGO screens and links to support.
 
 = 1.1.7 =
 Recommended update: Added developer support and freelance inquiry links, direct review feedback helpers, and admin settings enhancements.

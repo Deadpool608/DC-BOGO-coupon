@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [1.1.8] - Unreleased
+
+### Improved
+- Review notice now appears only on DC BOGO screens instead of across the whole dashboard.
+- Review requests now ask for honest feedback.
+- Added a support forum link and a clear "Don't Show Again" option to the review notice.
+
+---
+
 ## [1.1.7] - 2026-11-01
 
 ### Added
