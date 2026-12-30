@@ -100,6 +100,7 @@ Yes! Category-based BOGO rules and category discounts are completely free and in
 
 = 1.1.8 =
 * Fix: BOGO discounts are now applied in the WooCommerce block cart and checkout. Previously, block checkout could charge the full price.
+* Feature: Added a starter screen that guides you to create your first BOGO offer.
 * Improvement: The review notice now appears only on DC BOGO screens instead of across the whole dashboard.
 * Improvement: Reworded review requests to ask for honest feedback.
 * Improvement: Added a support forum link and a clear "Don't Show Again" option to the review notice.

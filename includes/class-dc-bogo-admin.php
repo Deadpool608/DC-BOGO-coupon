@@ -27,6 +27,7 @@ class DC_BOGO_Admin {
 		add_filter( 'post_updated_messages', [ $this, 'customize_cpt_updated_messages' ] );
 		add_filter( 'manage_dc_bogo_rule_posts_columns', [ $this, 'set_custom_cpt_columns' ] );
 		add_action( 'manage_dc_bogo_rule_posts_custom_column', [ $this, 'render_custom_cpt_columns' ], 10, 2 );
+		add_action( 'manage_posts_extra_tablenav', [ $this, 'render_empty_state' ] );
 		add_action( 'admin_init', [ $this, 'handle_review_notice_actions' ] );
 		add_action( 'admin_notices', [ $this, 'render_review_notice' ] );
 	}
@@ -1013,6 +1014,62 @@ class DC_BOGO_Admin {
 					<?php esc_html_e( 'Leave an Honest Review', 'dc-bogo-coupons' ); ?>
 				</a>
 			</div>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Show a starter screen in place of the empty rules table until the first rule exists.
+	 *
+	 * @param string $which Table nav position: 'top' or 'bottom'.
+	 */
+	public function render_empty_state( $which ) {
+		global $post_type;
+
+		// WordPress 7.2+ skips the bottom nav for empty lists, so use the top one.
+		if ( 'top' !== $which || 'dc_bogo_rule' !== $post_type || ! current_user_can( 'manage_woocommerce' ) ) {
+			return;
+		}
+
+		// Count every status, trash included, so existing rules are never hidden.
+		$counts = (array) wp_count_posts( 'dc_bogo_rule' );
+		unset( $counts['auto-draft'] );
+		if ( array_sum( $counts ) > 0 ) {
+			return;
+		}
+
+		$steps = [
+			[ __( 'Choose what customers buy', 'dc-bogo-coupons' ), __( 'Pick products or a whole category.', 'dc-bogo-coupons' ) ],
+			[ __( 'Choose what they get', 'dc-bogo-coupons' ), __( 'Make it free, or give a percentage or fixed discount.', 'dc-bogo-coupons' ) ],
+			[ __( 'Publish your offer', 'dc-bogo-coupons' ), __( 'It applies in the cart automatically, or with a coupon code.', 'dc-bogo-coupons' ) ],
+		];
+		?>
+		<style>
+			#posts-filter .wp-list-table, #posts-filter .search-box, #posts-filter .tablenav .actions, #posts-filter .tablenav-pages, .wrap .subsubsub, #screen-meta-links { display: none; }
+			#posts-filter .tablenav.top { height: auto; margin: 0; }
+			.dc-bogo-empty { max-width: 860px; margin: 32px auto; padding: 48px 32px; box-sizing: border-box; background: #fff; border: 1px solid #dcdcde; border-radius: 8px; text-align: center; }
+			.dc-bogo-empty > .dashicons { width: 56px; height: 56px; font-size: 56px; color: #17a673; }
+			.dc-bogo-empty h2 { margin: 16px 0 8px; font-size: 24px; line-height: 1.3; }
+			.dc-bogo-empty p { margin: 0; font-size: 14px; color: #50575e; }
+			.dc-bogo-empty ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 32px 0; padding: 0; list-style: none; text-align: left; }
+			.dc-bogo-empty li { margin: 0; padding: 16px; background: #f6f7f7; border-radius: 6px; }
+			.dc-bogo-empty li strong { display: block; margin-bottom: 4px; font-size: 14px; color: #1d2327; }
+			.dc-bogo-empty .dc-bogo-empty-links { margin-top: 16px; }
+		</style>
+		<div class="dc-bogo-empty">
+			<span class="dashicons dashicons-tickets-alt" aria-hidden="true"></span>
+			<h2><?php esc_html_e( 'Create your first BOGO offer', 'dc-bogo-coupons' ); ?></h2>
+			<p><?php esc_html_e( 'You have no offers yet. Set up a deal like "Buy 1 Shirt, Get 1 Mug Free" in three steps.', 'dc-bogo-coupons' ); ?></p>
+			<ol>
+				<?php foreach ( $steps as $index => $step ) : ?>
+					<li><strong><?php echo esc_html( ( $index + 1 ) . '. ' . $step[0] ); ?></strong><?php echo esc_html( $step[1] ); ?></li>
+				<?php endforeach; ?>
+			</ol>
+			<a class="button button-primary button-hero" href="<?php echo esc_url( admin_url( 'post-new.php?post_type=dc_bogo_rule' ) ); ?>"><?php esc_html_e( 'Create BOGO Offer', 'dc-bogo-coupons' ); ?></a>
+			<p class="dc-bogo-empty-links">
+				<a href="<?php echo esc_url( admin_url( 'admin.php?page=dc-bogo-settings' ) ); ?>"><?php esc_html_e( 'Settings', 'dc-bogo-coupons' ); ?></a> |
+				<a href="https://wordpress.org/support/plugin/dc-bogo-coupons/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Get help', 'dc-bogo-coupons' ); ?></a>
+			</p>
 		</div>
 		<?php
 	}
